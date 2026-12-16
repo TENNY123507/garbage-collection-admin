@@ -1,4 +1,16 @@
 export const THEME_TOKENS = {
+  brand: {
+    name: "EcoCollect Admin",
+    logoPath: "/logo.svg",
+  },
+  fonts: {
+    sans: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+  },
+  radius: {
+    card: "0.75rem",
+    control: "0.5rem",
+    badge: "9999px",
+  },
   colors: {
     primary: "#15803D",
     primaryHover: "#166534",
