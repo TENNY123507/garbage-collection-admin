@@ -1,0 +1,32 @@
+export const APP_STRINGS = {
+  appName: "EcoCollect Admin",
+  tagline: "Smart Waste Collection & Billing Management",
+  nav: {
+    dashboard: "Dashboard",
+    areas: "Areas & Routes",
+    customers: "Customers",
+    bills: "Monthly Bills",
+    payments: "Payments",
+    messages: "WhatsApp Alerts",
+    rates: "Plans & Rates",
+    audit: "Audit Trail",
+  },
+  auth: {
+    signInTitle: "Staff Sign In",
+    signInSubtitle: "Log in with your company role credentials",
+    emailLabel: "Work Email",
+    emailPlaceholder: "admin@ecocollect.co.zm",
+    passwordLabel: "Password",
+    passwordPlaceholder: "Enter your password",
+    submitButton: "Sign In",
+    signingIn: "Signing in...",
+    signOutButton: "Sign Out",
+    invalidLogin: "Invalid email or password. Please check your credentials.",
+  },
+  common: {
+    loading: "Loading data...",
+    errorGeneric: "Something went wrong. Please try again.",
+    save: "Save Changes",
+    cancel: "Cancel",
+  },
+} as const;
