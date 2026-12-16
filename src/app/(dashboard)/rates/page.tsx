@@ -93,7 +93,7 @@ export default function RatesPage() {
       ) : (
         <form
           onSubmit={handleSave}
-          className="p-6 border shadow-sm space-y-4"
+          className="p-5 border space-y-4"
           style={{
             backgroundColor: THEME_TOKENS.colors.surface,
             borderColor: THEME_TOKENS.colors.border,
@@ -108,7 +108,7 @@ export default function RatesPage() {
               required
               value={householdRate}
               onChange={(e) => setHouseholdRate(e.target.value)}
-              className="w-full rounded-lg border px-3 py-2 text-sm"
+              className="w-full border px-3 py-2 text-sm"
               style={{ borderColor: THEME_TOKENS.colors.border }}
             />
           </FormField>
@@ -121,7 +121,7 @@ export default function RatesPage() {
               required
               value={businessRate}
               onChange={(e) => setBusinessRate(e.target.value)}
-              className="w-full rounded-lg border px-3 py-2 text-sm"
+              className="w-full border px-3 py-2 text-sm"
               style={{ borderColor: THEME_TOKENS.colors.border }}
             />
           </FormField>
@@ -129,8 +129,12 @@ export default function RatesPage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white"
-            style={{ backgroundColor: THEME_TOKENS.colors.primary }}
+            className="px-5 py-2.5 text-sm font-semibold"
+            style={{
+              backgroundColor: THEME_TOKENS.colors.primary,
+              color: THEME_TOKENS.colors.surface,
+              borderRadius: THEME_TOKENS.radius.control,
+            }}
           >
             {APP_STRINGS.common.save}
           </button>

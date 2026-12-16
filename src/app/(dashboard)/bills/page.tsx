@@ -169,7 +169,7 @@ export default function BillsPage() {
           type="button"
           disabled={notifying || bills.length === 0}
           onClick={handleNotifyBillsReady}
-          className="rounded-lg border px-4 py-2 text-sm font-semibold"
+          className="border px-4 py-2 text-sm font-semibold"
           style={{
             borderColor: THEME_TOKENS.colors.primary,
             color: THEME_TOKENS.colors.primary,
@@ -185,7 +185,7 @@ export default function BillsPage() {
 
       <form
         onSubmit={handleRunBills}
-        className="p-6 border shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4 items-end"
+        className="p-5 border grid grid-cols-1 md:grid-cols-3 gap-4 items-end"
         style={{
           backgroundColor: THEME_TOKENS.colors.surface,
           borderColor: THEME_TOKENS.colors.border,
@@ -198,7 +198,7 @@ export default function BillsPage() {
             required
             value={billingMonth}
             onChange={(e) => setBillingMonth(e.target.value)}
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           />
         </FormField>
@@ -209,7 +209,7 @@ export default function BillsPage() {
             required
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           />
         </FormField>
@@ -217,8 +217,12 @@ export default function BillsPage() {
         <button
           type="submit"
           disabled={running}
-          className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white"
-          style={{ backgroundColor: THEME_TOKENS.colors.primary }}
+          className="px-5 py-2.5 text-sm font-semibold"
+          style={{
+            backgroundColor: THEME_TOKENS.colors.primary,
+            color: THEME_TOKENS.colors.surface,
+            borderRadius: THEME_TOKENS.radius.control,
+          }}
         >
           {running ? "Running Bills..." : "Run Monthly Bills"}
         </button>

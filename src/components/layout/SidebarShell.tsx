@@ -36,36 +36,51 @@ export function SidebarShell({ user, children }: SidebarShellProps) {
   }
 
   return (
-    <div className="min-h-screen flex" style={{ backgroundColor: THEME_TOKENS.colors.background }}>
+    <div
+      className="min-h-screen flex flex-col md:flex-row"
+      style={{ backgroundColor: THEME_TOKENS.colors.background }}
+    >
       <aside
-        className="w-64 flex flex-col justify-between p-5 text-white shrink-0"
-        style={{ backgroundColor: THEME_TOKENS.colors.secondary }}
+        className="w-full md:w-64 flex md:flex-col md:justify-between px-4 py-3 md:p-5 shrink-0"
+        style={{
+          backgroundColor: THEME_TOKENS.colors.sidebar,
+          color: THEME_TOKENS.colors.surface,
+          borderRight: `1px solid ${THEME_TOKENS.colors.secondary}`,
+        }}
       >
-        <div>
-          <div className="mb-8 flex items-center gap-3">
+        <div className="flex md:block items-center min-w-0 flex-1">
+          <div className="mr-4 md:mr-0 md:mb-8 flex items-center gap-3 shrink-0">
             <div
-              className="h-9 w-9 rounded-lg flex items-center justify-center font-bold text-white"
-              style={{ backgroundColor: THEME_TOKENS.colors.primary }}
+              className="h-9 w-9 flex items-center justify-center font-bold"
+              style={{
+                backgroundColor: THEME_TOKENS.colors.primary,
+                borderRadius: THEME_TOKENS.radius.control,
+                color: THEME_TOKENS.colors.surface,
+              }}
             >
               EC
             </div>
             <div>
               <p className="font-bold text-base leading-tight">{APP_STRINGS.appName}</p>
-              <p className="text-xs opacity-75">{user.role}</p>
+              <p className="hidden md:block text-xs mt-1" style={{ opacity: 0.72 }}>
+                {user.role}
+              </p>
             </div>
           </div>
 
-          <nav className="space-y-1">
+          <nav className="flex md:block gap-1 overflow-x-auto">
             {visibleNav.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium transition"
+                  className="block shrink-0 md:w-full px-3 py-2 text-sm font-semibold"
                   style={{
                     backgroundColor: active ? THEME_TOKENS.colors.primary : "transparent",
                     color: THEME_TOKENS.colors.surface,
+                    borderRadius: THEME_TOKENS.radius.control,
+                    borderLeft: active ? `3px solid ${THEME_TOKENS.colors.accent}` : "3px solid transparent",
                   }}
                 >
                   {item.label}
@@ -75,22 +90,31 @@ export function SidebarShell({ user, children }: SidebarShellProps) {
           </nav>
         </div>
 
-        <div className="pt-4 border-t border-slate-700 space-y-3">
+        <div
+          className="hidden md:block pt-4 space-y-3"
+          style={{ borderTop: `1px solid ${THEME_TOKENS.colors.borderStrong}` }}
+        >
           <div>
             <p className="text-sm font-semibold">{user.name}</p>
-            <p className="text-xs opacity-75 truncate">{user.email}</p>
+            <p className="text-xs truncate" style={{ opacity: 0.72 }}>{user.email}</p>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full rounded-lg py-2 text-xs font-semibold border border-slate-600 hover:bg-slate-800 transition"
+            className="w-full py-2 text-xs font-bold"
+            style={{
+              color: THEME_TOKENS.colors.surface,
+              backgroundColor: "transparent",
+              border: `1px solid ${THEME_TOKENS.colors.borderStrong}`,
+              borderRadius: THEME_TOKENS.radius.control,
+            }}
           >
             {APP_STRINGS.auth.signOutButton}
           </button>
         </div>
       </aside>
 
-      <main className="flex-1 p-8 overflow-y-auto">{children}</main>
+      <main className="flex-1 min-w-0 px-4 py-6 md:px-8 md:py-8 overflow-y-auto">{children}</main>
     </div>
   );
 }

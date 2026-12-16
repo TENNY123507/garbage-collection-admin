@@ -158,7 +158,7 @@ export default function PaymentsPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="p-6 border shadow-sm grid grid-cols-1 md:grid-cols-4 gap-4 items-end"
+        className="p-5 border grid grid-cols-1 md:grid-cols-4 gap-4 items-end"
         style={{
           backgroundColor: THEME_TOKENS.colors.surface,
           borderColor: THEME_TOKENS.colors.border,
@@ -170,7 +170,7 @@ export default function PaymentsPage() {
             required
             value={billId}
             onChange={(e) => handleBillSelect(e.target.value)}
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           >
             {openBills.length === 0 && <option value="">No open bills</option>}
@@ -193,7 +193,7 @@ export default function PaymentsPage() {
             required
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           />
         </FormField>
@@ -202,7 +202,7 @@ export default function PaymentsPage() {
           <select
             value={method}
             onChange={(e) => setMethod(e.target.value as "CASH" | "MOBILE_MONEY" | "BANK")}
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           >
             <option value="CASH">Cash</option>
@@ -217,7 +217,7 @@ export default function PaymentsPage() {
             value={reference}
             onChange={(e) => setReference(e.target.value)}
             placeholder="e.g. TXN-88412"
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           />
         </FormField>
@@ -226,8 +226,12 @@ export default function PaymentsPage() {
           <button
             type="submit"
             disabled={saving || openBills.length === 0}
-            className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white"
-            style={{ backgroundColor: THEME_TOKENS.colors.primary }}
+            className="px-5 py-2.5 text-sm font-semibold"
+            style={{
+              backgroundColor: THEME_TOKENS.colors.primary,
+              color: THEME_TOKENS.colors.surface,
+              borderRadius: THEME_TOKENS.radius.control,
+            }}
           >
             {saving ? "Recording..." : "Record Payment"}
           </button>

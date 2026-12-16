@@ -124,38 +124,47 @@ export default function FinanceViewPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold" style={{ color: THEME_TOKENS.colors.textPrimary }}>
-            Finance Collections & Arrears
+            {APP_STRINGS.pages.finance.title}
           </h1>
           <p className="text-sm" style={{ color: THEME_TOKENS.colors.textSecondary }}>
-            Filter paid, unpaid, and overdue accounts by area and month
+            {APP_STRINGS.pages.finance.subtitle}
           </p>
         </div>
         <button
           type="button"
           onClick={exportCsv}
-          className="rounded-lg px-4 py-2 text-sm font-semibold text-white"
-          style={{ backgroundColor: THEME_TOKENS.colors.primary }}
+          className="px-4 py-2 text-sm font-semibold"
+          style={{
+            backgroundColor: THEME_TOKENS.colors.primary,
+            color: THEME_TOKENS.colors.surface,
+            borderRadius: THEME_TOKENS.radius.control,
+          }}
         >
-          Export CSV
+          {APP_STRINGS.pages.finance.export}
         </button>
       </div>
 
       {error && <AlertBanner type="error" message={error} />}
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div
+        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 border"
+        style={{
+          backgroundColor: THEME_TOKENS.colors.surface,
+          borderColor: THEME_TOKENS.colors.border,
+          borderRadius: THEME_TOKENS.radius.card,
+        }}
+      >
         {[
-          { label: "Total Billed", val: totals.billed, color: THEME_TOKENS.colors.textPrimary },
-          { label: "Total Collected", val: totals.paid, color: THEME_TOKENS.colors.status.paid },
-          { label: "Total Outstanding", val: totals.outstanding, color: THEME_TOKENS.colors.accent },
-          { label: "Overdue Balance", val: totals.overdue, color: THEME_TOKENS.colors.status.overdue },
+          { label: APP_STRINGS.pages.finance.billed, val: totals.billed, color: THEME_TOKENS.colors.textPrimary },
+          { label: APP_STRINGS.pages.finance.collected, val: totals.paid, color: THEME_TOKENS.colors.status.paid },
+          { label: APP_STRINGS.pages.finance.outstanding, val: totals.outstanding, color: THEME_TOKENS.colors.accent },
+          { label: APP_STRINGS.pages.finance.overdue, val: totals.overdue, color: THEME_TOKENS.colors.status.overdue },
         ].map((card) => (
           <div
             key={card.label}
-            className="p-5 border shadow-sm"
+            className="p-5"
             style={{
-              backgroundColor: THEME_TOKENS.colors.surface,
-              borderColor: THEME_TOKENS.colors.border,
-              borderRadius: THEME_TOKENS.radius.card,
+              borderRight: `1px solid ${THEME_TOKENS.colors.border}`,
             }}
           >
             <p className="text-xs uppercase" style={{ color: THEME_TOKENS.colors.textSecondary }}>
@@ -173,23 +182,24 @@ export default function FinanceViewPage() {
           type="month"
           value={billingMonth}
           onChange={(e) => setBillingMonth(e.target.value)}
-          className="rounded-lg border px-3 py-2 text-sm"
+          className="border px-3 py-2 text-sm"
           style={{
             backgroundColor: THEME_TOKENS.colors.surface,
-            borderColor: THEME_TOKENS.colors.border,
+            borderColor: THEME_TOKENS.colors.borderStrong,
+            borderRadius: THEME_TOKENS.radius.control,
           }}
         />
 
         <select
           value={areaId}
           onChange={(e) => setAreaId(e.target.value)}
-          className="rounded-lg border px-3 py-2 text-sm"
+          className="border px-3 py-2 text-sm"
           style={{
             backgroundColor: THEME_TOKENS.colors.surface,
             borderColor: THEME_TOKENS.colors.border,
           }}
         >
-          <option value="">All Areas</option>
+          <option value="">{APP_STRINGS.pages.finance.allAreas}</option>
           {areas.map((a) => (
             <option key={a.id} value={a.id}>
               {a.name}
@@ -200,17 +210,18 @@ export default function FinanceViewPage() {
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          className="rounded-lg border px-3 py-2 text-sm"
+          className="border px-3 py-2 text-sm"
           style={{
             backgroundColor: THEME_TOKENS.colors.surface,
-            borderColor: THEME_TOKENS.colors.border,
+            borderColor: THEME_TOKENS.colors.borderStrong,
+            borderRadius: THEME_TOKENS.radius.control,
           }}
         >
-          <option value="">All Statuses</option>
-          <option value="PAID">Paid</option>
-          <option value="PART_PAID">Part Paid</option>
-          <option value="UNPAID">Unpaid</option>
-          <option value="OVERDUE">Overdue</option>
+          <option value="">{APP_STRINGS.pages.finance.allStatuses}</option>
+          <option value="PAID">{APP_STRINGS.pages.finance.paid}</option>
+          <option value="PART_PAID">{APP_STRINGS.pages.finance.partPaid}</option>
+          <option value="UNPAID">{APP_STRINGS.pages.finance.unpaid}</option>
+          <option value="OVERDUE">{APP_STRINGS.pages.finance.overdueStatus}</option>
         </select>
       </div>
 
@@ -222,7 +233,7 @@ export default function FinanceViewPage() {
         <DataTable
           columns={columns}
           rows={bills}
-          emptyMessage="No bills match the selected finance filters."
+          emptyMessage={APP_STRINGS.pages.finance.empty}
           getRowKey={(r) => r.id}
         />
       )}

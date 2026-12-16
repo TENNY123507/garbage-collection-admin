@@ -140,7 +140,7 @@ export default function AreasPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="p-6 border shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4 items-end"
+        className="p-5 border grid grid-cols-1 md:grid-cols-3 gap-4 items-end"
         style={{
           backgroundColor: THEME_TOKENS.colors.surface,
           borderColor: THEME_TOKENS.colors.border,
@@ -154,7 +154,7 @@ export default function AreasPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={APP_STRINGS.areas.namePlaceholder}
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           />
         </FormField>
@@ -163,7 +163,7 @@ export default function AreasPage() {
           <select
             value={collectionDay}
             onChange={(e) => setCollectionDay(e.target.value)}
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           >
             {DAYS_OF_WEEK.map((day) => (
@@ -178,8 +178,12 @@ export default function AreasPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-lg px-4 py-2 text-sm font-semibold text-white"
-            style={{ backgroundColor: THEME_TOKENS.colors.primary }}
+            className="px-4 py-2 text-sm font-semibold"
+            style={{
+              backgroundColor: THEME_TOKENS.colors.primary,
+              color: THEME_TOKENS.colors.surface,
+              borderRadius: THEME_TOKENS.radius.control,
+            }}
           >
             {editingId ? APP_STRINGS.areas.updateButton : APP_STRINGS.areas.saveButton}
           </button>
@@ -187,7 +191,7 @@ export default function AreasPage() {
             <button
               type="button"
               onClick={resetForm}
-              className="rounded-lg px-4 py-2 text-sm font-medium border"
+              className="px-4 py-2 text-sm font-medium border"
               style={{ borderColor: THEME_TOKENS.colors.border }}
             >
               {APP_STRINGS.common.cancel}

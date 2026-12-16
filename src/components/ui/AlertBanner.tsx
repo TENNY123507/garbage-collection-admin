@@ -16,10 +16,19 @@ export function AlertBanner({ type, message }: AlertBannerProps) {
   return (
     <div
       role="alert"
-      className="rounded-lg border px-4 py-3 text-sm font-medium"
+      className="border-l-4 px-4 py-3 text-sm font-medium"
       style={{
-        backgroundColor: THEME_TOKENS.colors.surface,
-        borderColor,
+        backgroundColor:
+          type === "success"
+            ? THEME_TOKENS.colors.primarySoft
+            : type === "warning"
+            ? THEME_TOKENS.colors.accentSoft
+            : THEME_TOKENS.colors.surface,
+        borderRadius: THEME_TOKENS.radius.control,
+        borderTopColor: THEME_TOKENS.colors.border,
+        borderRightColor: THEME_TOKENS.colors.border,
+        borderBottomColor: THEME_TOKENS.colors.border,
+        borderLeftColor: borderColor,
         color: borderColor,
       }}
     >

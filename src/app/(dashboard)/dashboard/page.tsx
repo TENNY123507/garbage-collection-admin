@@ -97,11 +97,17 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold" style={{ color: THEME_TOKENS.colors.textPrimary }}>
+        <p
+          className="text-xs font-bold uppercase mb-2"
+          style={{ color: THEME_TOKENS.colors.primary, letterSpacing: "0.08em" }}
+        >
           {APP_STRINGS.nav.dashboard}
+        </p>
+        <h1 className="text-3xl font-bold" style={{ color: THEME_TOKENS.colors.textPrimary }}>
+          {APP_STRINGS.pages.dashboard.subtitlePrefix}
         </h1>
         <p className="text-sm" style={{ color: THEME_TOKENS.colors.textSecondary }}>
-          Monthly collection overview ({billingMonth || "Current Month"})
+          {billingMonth || APP_STRINGS.pages.dashboard.currentMonth}
         </p>
       </div>
 
@@ -113,17 +119,22 @@ export default function DashboardPage() {
         </p>
       ) : (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div
+            className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 border"
+            style={{
+              backgroundColor: THEME_TOKENS.colors.surface,
+              borderColor: THEME_TOKENS.colors.border,
+              borderRadius: THEME_TOKENS.radius.card,
+            }}
+          >
             <div
-              className="p-5 border shadow-sm"
+              className="p-5"
               style={{
-                backgroundColor: THEME_TOKENS.colors.surface,
-                borderColor: THEME_TOKENS.colors.border,
-                borderRadius: THEME_TOKENS.radius.card,
+                borderRight: `1px solid ${THEME_TOKENS.colors.border}`,
               }}
             >
-              <p className="text-xs uppercase" style={{ color: THEME_TOKENS.colors.textSecondary }}>
-                Active Customers
+              <p className="text-xs font-bold uppercase" style={{ color: THEME_TOKENS.colors.textSecondary, letterSpacing: "0.04em" }}>
+                {APP_STRINGS.pages.dashboard.activeCustomers}
               </p>
               <p className="text-2xl font-bold mt-1" style={{ color: THEME_TOKENS.colors.primary }}>
                 {kpis.activeCustomers}
@@ -131,29 +142,25 @@ export default function DashboardPage() {
             </div>
 
             <div
-              className="p-5 border shadow-sm"
+              className="p-5"
               style={{
-                backgroundColor: THEME_TOKENS.colors.surface,
-                borderColor: THEME_TOKENS.colors.border,
-                borderRadius: THEME_TOKENS.radius.card,
+                borderRight: `1px solid ${THEME_TOKENS.colors.border}`,
               }}
             >
-              <p className="text-xs uppercase" style={{ color: THEME_TOKENS.colors.textSecondary }}>
-                Billed This Month
+              <p className="text-xs font-bold uppercase" style={{ color: THEME_TOKENS.colors.textSecondary, letterSpacing: "0.04em" }}>
+                {APP_STRINGS.pages.dashboard.billedMonth}
               </p>
               <p className="text-2xl font-bold mt-1">ZMW {kpis.amountBilled.toFixed(2)}</p>
             </div>
 
             <div
-              className="p-5 border shadow-sm"
+              className="p-5"
               style={{
-                backgroundColor: THEME_TOKENS.colors.surface,
-                borderColor: THEME_TOKENS.colors.border,
-                borderRadius: THEME_TOKENS.radius.card,
+                borderRight: `1px solid ${THEME_TOKENS.colors.border}`,
               }}
             >
-              <p className="text-xs uppercase" style={{ color: THEME_TOKENS.colors.textSecondary }}>
-                Collected This Month
+              <p className="text-xs font-bold uppercase" style={{ color: THEME_TOKENS.colors.textSecondary, letterSpacing: "0.04em" }}>
+                {APP_STRINGS.pages.dashboard.collectedMonth}
               </p>
               <p className="text-2xl font-bold mt-1" style={{ color: THEME_TOKENS.colors.status.paid }}>
                 ZMW {kpis.amountCollected.toFixed(2)}
@@ -161,15 +168,13 @@ export default function DashboardPage() {
             </div>
 
             <div
-              className="p-5 border shadow-sm"
+              className="p-5"
               style={{
                 backgroundColor: THEME_TOKENS.colors.surface,
-                borderColor: THEME_TOKENS.colors.border,
-                borderRadius: THEME_TOKENS.radius.card,
               }}
             >
-              <p className="text-xs uppercase" style={{ color: THEME_TOKENS.colors.textSecondary }}>
-                Outstanding Balance
+              <p className="text-xs font-bold uppercase" style={{ color: THEME_TOKENS.colors.textSecondary, letterSpacing: "0.04em" }}>
+                {APP_STRINGS.pages.dashboard.outstanding}
               </p>
               <p className="text-2xl font-bold mt-1" style={{ color: THEME_TOKENS.colors.status.unpaid }}>
                 ZMW {kpis.amountOutstanding.toFixed(2)}
@@ -179,12 +184,12 @@ export default function DashboardPage() {
 
           <div className="space-y-3">
             <h2 className="text-base font-bold" style={{ color: THEME_TOKENS.colors.textPrimary }}>
-              Bills Due in the Next 5 Days ({dueSoon.length})
+              {APP_STRINGS.pages.dashboard.dueSoonPrefix} ({dueSoon.length})
             </h2>
             <DataTable
               columns={columns}
               rows={dueSoon}
-              emptyMessage="No unpaid bills due within the next 5 days."
+              emptyMessage={APP_STRINGS.pages.dashboard.dueSoonEmpty}
               getRowKey={(r) => r.id}
             />
           </div>

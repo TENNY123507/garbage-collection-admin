@@ -99,7 +99,7 @@ export default function ImportCustomersPage() {
 
       <form
         onSubmit={handleImport}
-        className="p-6 border shadow-sm space-y-4"
+        className="p-5 border space-y-4"
         style={{
           backgroundColor: THEME_TOKENS.colors.surface,
           borderColor: THEME_TOKENS.colors.border,
@@ -112,15 +112,19 @@ export default function ImportCustomersPage() {
           rows={7}
           value={csvText}
           onChange={(e) => setCsvText(e.target.value)}
-          className="w-full rounded-lg border p-3 text-sm font-mono"
+          className="w-full border p-3 text-sm font-mono"
           style={{ borderColor: THEME_TOKENS.colors.border }}
         />
 
         <button
           type="submit"
           disabled={loading}
-          className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white"
-          style={{ backgroundColor: THEME_TOKENS.colors.primary }}
+          className="px-5 py-2.5 text-sm font-semibold"
+          style={{
+            backgroundColor: THEME_TOKENS.colors.primary,
+            color: THEME_TOKENS.colors.surface,
+            borderRadius: THEME_TOKENS.radius.control,
+          }}
         >
           {loading ? APP_STRINGS.common.loading : APP_STRINGS.customers.importCsvLink}
         </button>

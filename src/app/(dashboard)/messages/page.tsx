@@ -239,7 +239,7 @@ export default function MessagesPage() {
             type="button"
             disabled={sending}
             onClick={handleRunDueReminders}
-            className="rounded-lg border px-4 py-2 text-sm font-semibold"
+            className="border px-4 py-2 text-sm font-semibold"
             style={{
               borderColor: THEME_TOKENS.colors.primary,
               color: THEME_TOKENS.colors.primary,
@@ -252,7 +252,7 @@ export default function MessagesPage() {
             type="button"
             disabled={sending}
             onClick={handleRetryQueue}
-            className="rounded-lg border px-4 py-2 text-sm font-semibold"
+            className="border px-4 py-2 text-sm font-semibold"
             style={{
               borderColor: THEME_TOKENS.colors.border,
               backgroundColor: THEME_TOKENS.colors.surface,
@@ -268,7 +268,7 @@ export default function MessagesPage() {
 
       <form
         onSubmit={handleSendNotice}
-        className="p-6 border shadow-sm space-y-4"
+        className="p-5 border space-y-4"
         style={{
           backgroundColor: THEME_TOKENS.colors.surface,
           borderColor: THEME_TOKENS.colors.border,
@@ -280,7 +280,7 @@ export default function MessagesPage() {
             <select
               value={templateName}
               onChange={(e) => setTemplateName(e.target.value as NoticeTemplateKey)}
-              className="w-full rounded-lg border px-3 py-2 text-sm"
+              className="w-full border px-3 py-2 text-sm"
               style={{ borderColor: THEME_TOKENS.colors.border }}
             >
               {Object.values(WHATSAPP_TEMPLATES).map((tpl) => (
@@ -297,7 +297,7 @@ export default function MessagesPage() {
               onChange={(e) =>
                 setAudience(e.target.value as "SINGLE" | "AREA" | "UNPAID" | "EVERYONE")
               }
-              className="w-full rounded-lg border px-3 py-2 text-sm"
+              className="w-full border px-3 py-2 text-sm"
               style={{ borderColor: THEME_TOKENS.colors.border }}
             >
               <option value="AREA">Specific Area</option>
@@ -312,7 +312,7 @@ export default function MessagesPage() {
               <select
                 value={areaId}
                 onChange={(e) => setAreaId(e.target.value)}
-                className="w-full rounded-lg border px-3 py-2 text-sm"
+                className="w-full border px-3 py-2 text-sm"
                 style={{ borderColor: THEME_TOKENS.colors.border }}
               >
                 {areas.map((a) => (
@@ -329,7 +329,7 @@ export default function MessagesPage() {
               <select
                 value={customerId}
                 onChange={(e) => setCustomerId(e.target.value)}
-                className="w-full rounded-lg border px-3 py-2 text-sm"
+                className="w-full border px-3 py-2 text-sm"
                 style={{ borderColor: THEME_TOKENS.colors.border }}
               >
                 {customers.map((c) => (
@@ -346,7 +346,7 @@ export default function MessagesPage() {
               type="date"
               value={noticeDate}
               onChange={(e) => setNoticeDate(e.target.value)}
-              className="w-full rounded-lg border px-3 py-2 text-sm"
+              className="w-full border px-3 py-2 text-sm"
               style={{ borderColor: THEME_TOKENS.colors.border }}
             />
           </FormField>
@@ -356,7 +356,7 @@ export default function MessagesPage() {
               type="time"
               value={noticeTime}
               onChange={(e) => setNoticeTime(e.target.value)}
-              className="w-full rounded-lg border px-3 py-2 text-sm"
+              className="w-full border px-3 py-2 text-sm"
               style={{ borderColor: THEME_TOKENS.colors.border }}
             />
           </FormField>
@@ -366,7 +366,7 @@ export default function MessagesPage() {
               type="datetime-local"
               value={scheduledFor}
               onChange={(e) => setScheduledFor(e.target.value)}
-              className="w-full rounded-lg border px-3 py-2 text-sm"
+              className="w-full border px-3 py-2 text-sm"
               style={{ borderColor: THEME_TOKENS.colors.border }}
             />
           </FormField>
@@ -383,8 +383,12 @@ export default function MessagesPage() {
           <button
             type="submit"
             disabled={sending || recipientCount === 0}
-            className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white"
-            style={{ backgroundColor: THEME_TOKENS.colors.primary }}
+            className="px-5 py-2.5 text-sm font-semibold"
+            style={{
+              backgroundColor: THEME_TOKENS.colors.primary,
+              color: THEME_TOKENS.colors.surface,
+              borderRadius: THEME_TOKENS.radius.control,
+            }}
           >
             {scheduledFor
               ? `Schedule for ${recipientCount} Recipient(s)`
@@ -401,7 +405,7 @@ export default function MessagesPage() {
           <select
             value={filterCustomerId}
             onChange={(e) => setFilterCustomerId(e.target.value)}
-            className="rounded-lg border px-3 py-2 text-sm"
+            className="border px-3 py-2 text-sm"
             style={{
               backgroundColor: THEME_TOKENS.colors.surface,
               borderColor: THEME_TOKENS.colors.border,

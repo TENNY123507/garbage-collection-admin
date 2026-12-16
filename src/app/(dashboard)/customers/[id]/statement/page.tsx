@@ -84,8 +84,12 @@ export default function CustomerStatementPage() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-lg px-4 py-2 text-sm font-semibold text-white"
-          style={{ backgroundColor: THEME_TOKENS.colors.primary }}
+          className="px-4 py-2 text-sm font-semibold"
+          style={{
+            backgroundColor: THEME_TOKENS.colors.primary,
+            color: THEME_TOKENS.colors.surface,
+            borderRadius: THEME_TOKENS.radius.control,
+          }}
         >
           Print Statement
         </button>

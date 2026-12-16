@@ -15,14 +15,25 @@ export function StatusBadge({ label, tone }: StatusBadgeProps) {
 
   return (
     <span
-      className="inline-flex items-center px-2.5 py-0.5 text-xs font-semibold border"
+      className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-bold"
       style={{
         borderRadius: THEME_TOKENS.radius.badge,
-        borderColor: color,
         color,
-        backgroundColor: THEME_TOKENS.colors.surface,
+        backgroundColor:
+          tone === "neutral"
+            ? THEME_TOKENS.colors.surfaceMuted
+            : tone === "paid"
+            ? THEME_TOKENS.colors.primarySoft
+            : tone === "partPaid"
+            ? THEME_TOKENS.colors.accentSoft
+            : THEME_TOKENS.colors.surface,
       }}
     >
+      <span
+        aria-hidden="true"
+        className="h-1.5 w-1.5"
+        style={{ backgroundColor: color, borderRadius: THEME_TOKENS.radius.badge }}
+      />
       {label}
     </span>
   );

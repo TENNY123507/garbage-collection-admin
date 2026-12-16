@@ -221,7 +221,7 @@ export default function CustomersPage() {
         </div>
         <Link
           href="/customers/import"
-          className="rounded-lg border px-4 py-2 text-sm font-semibold"
+          className="border px-4 py-2 text-sm font-semibold"
           style={{
             borderColor: THEME_TOKENS.colors.primary,
             color: THEME_TOKENS.colors.primary,
@@ -237,11 +237,11 @@ export default function CustomersPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="p-6 border shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4 items-end"
+        className="p-5 border grid grid-cols-1 md:grid-cols-3 gap-4 items-end"
         style={{
           backgroundColor: THEME_TOKENS.colors.surface,
           borderColor: THEME_TOKENS.colors.border,
-          borderRadius: THEME_TOKENS.radius.card,
+          borderRadius: THEME_TOKENS.radius.control,
         }}
       >
         <FormField label={APP_STRINGS.customers.nameLabel}>
@@ -250,7 +250,7 @@ export default function CustomersPage() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           />
         </FormField>
@@ -262,7 +262,7 @@ export default function CustomersPage() {
             placeholder="+26097..."
             value={whatsappNumber}
             onChange={(e) => setWhatsappNumber(e.target.value)}
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           />
         </FormField>
@@ -271,7 +271,7 @@ export default function CustomersPage() {
           <select
             value={areaId}
             onChange={(e) => setAreaId(e.target.value)}
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           >
             {areas.map((a) => (
@@ -288,7 +288,7 @@ export default function CustomersPage() {
             required
             value={address}
             onChange={(e) => setAddress(e.target.value)}
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           />
         </FormField>
@@ -297,7 +297,7 @@ export default function CustomersPage() {
           <select
             value={planType}
             onChange={(e) => setPlanType(e.target.value as "HOUSEHOLD" | "BUSINESS")}
-            className="w-full rounded-lg border px-3 py-2 text-sm"
+            className="w-full border px-3 py-2 text-sm"
             style={{ borderColor: THEME_TOKENS.colors.border }}
           >
             <option value="HOUSEHOLD">{APP_STRINGS.customers.planHousehold}</option>
@@ -309,8 +309,12 @@ export default function CustomersPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-lg px-4 py-2 text-sm font-semibold text-white"
-            style={{ backgroundColor: THEME_TOKENS.colors.primary }}
+            className="px-4 py-2 text-sm font-semibold"
+            style={{
+              backgroundColor: THEME_TOKENS.colors.primary,
+              color: THEME_TOKENS.colors.surface,
+              borderRadius: THEME_TOKENS.radius.control,
+            }}
           >
             {editingId ? APP_STRINGS.customers.updateButton : APP_STRINGS.customers.saveButton}
           </button>
@@ -318,7 +322,7 @@ export default function CustomersPage() {
             <button
               type="button"
               onClick={resetForm}
-              className="rounded-lg px-4 py-2 text-sm font-medium border"
+              className="px-4 py-2 text-sm font-medium border"
               style={{ borderColor: THEME_TOKENS.colors.border }}
             >
               {APP_STRINGS.common.cancel}
@@ -333,7 +337,7 @@ export default function CustomersPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={APP_STRINGS.customers.searchPlaceholder}
-          className="rounded-lg border px-3 py-2 text-sm w-72"
+          className="border px-3 py-2 text-sm w-full sm:w-72"
           style={{
             backgroundColor: THEME_TOKENS.colors.surface,
             borderColor: THEME_TOKENS.colors.border,
@@ -343,7 +347,7 @@ export default function CustomersPage() {
         <select
           value={filterAreaId}
           onChange={(e) => setFilterAreaId(e.target.value)}
-          className="rounded-lg border px-3 py-2 text-sm"
+          className="border px-3 py-2 text-sm"
           style={{
             backgroundColor: THEME_TOKENS.colors.surface,
             borderColor: THEME_TOKENS.colors.border,
