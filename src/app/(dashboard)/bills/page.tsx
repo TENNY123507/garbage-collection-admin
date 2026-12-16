@@ -29,6 +29,7 @@ export default function BillsPage() {
   const [dueDate, setDueDate] = useState("2026-12-25");
   const [loading, setLoading] = useState(true);
   const [running, setRunning] = useState(false);
+  const [notifying, setNotifying] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
@@ -82,6 +83,32 @@ export default function BillsPage() {
     }
   }
 
+  async function handleNotifyBillsReady() {
+    setNotifying(true);
+    setError("");
+    setSuccess("");
+
+    try {
+      const res = await fetch("/api/messages/bills-ready", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ billingMonth }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || APP_STRINGS.common.errorGeneric);
+      } else {
+        setSuccess(
+          `Bills-ready WhatsApp notices processed: ${data.sentCount} sent, ${data.failedCount} failed.`
+        );
+      }
+    } catch {
+      setError(APP_STRINGS.common.errorGeneric);
+    } finally {
+      setNotifying(false);
+    }
+  }
+
   const columns: ColumnDef<BillRow>[] = [
     {
       key: "customer",
@@ -128,13 +155,29 @@ export default function BillsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold" style={{ color: THEME_TOKENS.colors.textPrimary }}>
-          {APP_STRINGS.nav.bills}
-        </h1>
-        <p className="text-sm" style={{ color: THEME_TOKENS.colors.textSecondary }}>
-          Generate monthly bills for all active customers and track balances
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold" style={{ color: THEME_TOKENS.colors.textPrimary }}>
+            {APP_STRINGS.nav.bills}
+          </h1>
+          <p className="text-sm" style={{ color: THEME_TOKENS.colors.textSecondary }}>
+            Generate monthly bills for all active customers and notify via WhatsApp
+          </p>
+        </div>
+
+        <button
+          type="button"
+          disabled={notifying || bills.length === 0}
+          onClick={handleNotifyBillsReady}
+          className="rounded-lg border px-4 py-2 text-sm font-semibold"
+          style={{
+            borderColor: THEME_TOKENS.colors.primary,
+            color: THEME_TOKENS.colors.primary,
+            backgroundColor: THEME_TOKENS.colors.surface,
+          }}
+        >
+          {notifying ? "Sending Notices..." : "Send Bills Ready WhatsApp"}
+        </button>
       </div>
 
       {error && <AlertBanner type="error" message={error} />}
