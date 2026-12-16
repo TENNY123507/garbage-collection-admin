@@ -17,6 +17,7 @@ const NAV_ITEMS = [
   { href: "/customers", label: APP_STRINGS.nav.customers },
   { href: "/bills", label: APP_STRINGS.nav.bills },
   { href: "/payments", label: APP_STRINGS.nav.payments },
+  { href: "/finance", label: "Finance View" },
   { href: "/messages", label: APP_STRINGS.nav.messages },
   { href: "/rates", label: APP_STRINGS.nav.rates },
   { href: "/audit", label: APP_STRINGS.nav.audit },

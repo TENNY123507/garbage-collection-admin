@@ -7,6 +7,7 @@ export const ROLE_ROUTES: Record<UserRole, string[]> = {
     "/customers",
     "/bills",
     "/payments",
+    "/finance",
     "/messages",
     "/rates",
     "/audit",
@@ -16,6 +17,7 @@ export const ROLE_ROUTES: Record<UserRole, string[]> = {
     "/customers",
     "/bills",
     "/payments",
+    "/finance",
     "/messages",
   ],
   OPERATIONS: [
