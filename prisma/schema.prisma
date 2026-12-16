@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  ADMIN
+  FINANCE
+  OPERATIONS
+}
+
+enum PlanType {
+  HOUSEHOLD
+  BUSINESS
+}
+
+enum BillStatus {
+  UNPAID
+  PART_PAID
+  PAID
+  OVERDUE
+}
+
+enum PaymentMethod {
+  CASH
+  MOBILE_MONEY
+  BANK
+}
+
+enum MessageStatus {
+  QUEUED
+  SENT
+  DELIVERED
+  READ
+  FAILED
+}
+
+model Company {
+  id        String     @id @default(uuid())
+  name      String
+  createdAt DateTime   @default(now()) @map("created_at")
+  users     User[]
+  areas     Area[]
+  customers Customer[]
+  bills     Bill[]
+  payments  Payment[]
+  messages  Message[]
+  rates     PlanRate[]
+
+  @@map("companies")
+}
+
+model User {
+  id               String    @id @default(uuid())
+  companyId        String    @map("company_id")
+  name             String
+  email            String    @unique
+  passwordHash     String    @map("password_hash")
+  role             UserRole  @default(OPERATIONS)
+  createdAt        DateTime  @default(now()) @map("created_at")
+  company          Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdBills     Bill[]    @relation("BillCreator")
+  recordedPayments Payment[] @relation("PaymentRecorder")
+  sentMessages     Message[] @relation("MessageSender")
+
+  @@map("users")
+}
+
+model PlanRate {
+  id          String   @id @default(uuid())
+  companyId   String   @map("company_id")
+  planType    PlanType @map("plan_type")
+  monthlyRate Decimal  @map("monthly_rate") @db.Decimal(10, 2)
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, planType])
+  @@map("plan_rates")
+}
+
+model Area {
+  id            String     @id @default(uuid())
+  companyId     String     @map("company_id")
+  name          String
+  collectionDay String     @map("collection_day")
+  createdAt     DateTime   @default(now()) @map("created_at")
+  company       Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customers     Customer[]
+
+  @@unique([companyId, name])
+  @@map("areas")
+}
+
+model Customer {
+  id             String    @id @default(uuid())
+  companyId      String    @map("company_id")
+  areaId         String    @map("area_id")
+  name           String
+  whatsappNumber String    @map("whatsapp_number")
+  address        String
+  planType       PlanType  @default(HOUSEHOLD) @map("plan_type")
+  isActive       Boolean   @default(true) @map("is_active")
+  optedOut       Boolean   @default(false) @map("opted_out")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  company        Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  area           Area      @relation(fields: [areaId], references: [id])
+  bills          Bill[]
+  messages       Message[]
+
+  @@index([companyId, areaId])
+  @@map("customers")
+}
+
+model Bill {
+  id           String     @id @default(uuid())
+  companyId    String     @map("company_id")
+  customerId   String     @map("customer_id")
+  createdById  String     @map("created_by_id")
+  billingMonth String     @map("billing_month")
+  amountDue    Decimal    @map("amount_due") @db.Decimal(10, 2)
+  amountPaid   Decimal    @default(0) @map("amount_paid") @db.Decimal(10, 2)
+  dueDate      DateTime   @map("due_date")
+  status       BillStatus @default(UNPAID)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  company      Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customer     Customer   @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  createdBy    User       @relation("BillCreator", fields: [createdById], references: [id])
+  payments     Payment[]
+
+  @@unique([customerId, billingMonth])
+  @@index([companyId, billingMonth, status])
+  @@map("bills")
+}
+
+model Payment {
+  id           String        @id @default(uuid())
+  companyId    String        @map("company_id")
+  billId       String        @map("bill_id")
+  recordedById String        @map("recorded_by_id")
+  amount       Decimal       @db.Decimal(10, 2)
+  method       PaymentMethod
+  reference    String?
+  paidAt       DateTime      @default(now()) @map("paid_at")
+  company      Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  bill         Bill          @relation(fields: [billId], references: [id], onDelete: Cascade)
+  recordedBy   User          @relation("PaymentRecorder", fields: [recordedById], references: [id])
+
+  @@index([companyId, billId])
+  @@map("payments")
+}
+
+model Message {
+  id           String        @id @default(uuid())
+  companyId    String        @map("company_id")
+  customerId   String        @map("customer_id")
+  sentById     String?       @map("sent_by_id")
+  templateName String        @map("template_name")
+  payload      Json?
+  status       MessageStatus @default(QUEUED)
+  retryCount   Int           @default(0) @map("retry_count")
+  errorMessage String?       @map("error_message")
+  scheduledFor DateTime?     @map("scheduled_for")
+  sentAt       DateTime?     @map("sent_at")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  company      Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customer     Customer      @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  sentBy       User?         @relation("MessageSender", fields: [sentById], references: [id])
+
+  @@index([companyId, status])
+  @@map("messages")
+}
