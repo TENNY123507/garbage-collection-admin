@@ -11,7 +11,7 @@ export function SplashScreen() {
   useEffect(() => {
     const timer = setTimeout(() => {
       router.push("/login");
-    }, 1800);
+    }, 4000);
     return () => clearTimeout(timer);
   }, [router]);
 
