@@ -1,3 +1,4 @@
+import { recordAuditLog } from "@/lib/audit";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { PlanType } from "@prisma/client";
@@ -43,6 +44,7 @@ export async function PATCH(
     }
 
     await updateCustomer(id, user.companyId, updatePayload);
+    await recordAuditLog({ actorEmail: "system", action: "CUSTOMER_UPDATED", entityType: "Customer", entityId: "batch", summary: "Customer record updated" });
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Unable to update customer." }, { status: 400 });

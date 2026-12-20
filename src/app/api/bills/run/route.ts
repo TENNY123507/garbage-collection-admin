@@ -1,3 +1,4 @@
+import { recordAuditLog } from "@/lib/audit";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
@@ -29,6 +30,7 @@ export async function POST(request: Request) {
       dueDate,
     });
 
+    await recordAuditLog({ actorEmail: "system", action: "BILL_RUN_CREATED", entityType: "Bill", entityId: "batch", summary: "Monthly bill run executed" });
     return NextResponse.json(result, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Failed to run monthly bills." }, { status: 500 });

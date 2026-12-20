@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, w10-opt-out-stop]
   push:
-    branches: [main]
+    branches: [main, w10-opt-out-stop]
 
 jobs:
   verify:

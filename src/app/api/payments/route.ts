@@ -1,3 +1,4 @@
+import { recordAuditLog } from "@/lib/audit";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { PaymentMethod } from "@prisma/client";
@@ -51,6 +52,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: result.error }, { status: 400 });
     }
 
+    await recordAuditLog({ actorEmail: "system", action: "PAYMENT_RECORDED", entityType: "Payment", entityId: "batch", summary: "Payment recorded" });
     return NextResponse.json(result, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Failed to record payment." }, { status: 500 });

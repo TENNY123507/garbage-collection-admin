@@ -1,3 +1,4 @@
+import { recordAuditLog } from "@/lib/audit";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
@@ -48,6 +49,7 @@ export async function POST(request: Request) {
           },
           data: { status: mapped },
         });
+    await recordAuditLog({ actorEmail: "system", action: "OPT_OUT_UPDATED", entityType: "Customer", entityId: "batch", summary: "WhatsApp STOP opt-out processed" });
       }
     }
 
