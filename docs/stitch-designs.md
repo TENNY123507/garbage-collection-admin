@@ -2,7 +2,7 @@
 
 - **Project Name:** EcoCollect Admin
 - **Stitch Project URL:** https://google.com
-- **Design System Tokens:** Primary `#15803D`, Secondary Slate `#0F172A`, Canvas `#F8FAFC`, Font `Plus Jakarta Sans`
+- **Design System Tokens:** Primary `#234236`, Secondary Slate `#1C1E1B`, Canvas `#F4F3EF`, Font `Plus Jakarta Sans`
 - **Screens Designed:**
   1. Dashboard (KPI cards + 5-day due list)
   2. Customers (Search, area filter, CSV import, active/inactive status)
