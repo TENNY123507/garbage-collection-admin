@@ -7,7 +7,7 @@ export default async function AuditTrailPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-8">
       <header className="mb-6">
-        <h1 className="text-2xl font-semibold text-emerald-950">Audit Trail</h1>
+        <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Audit Trail</h1>
         <p className="mt-1 text-sm text-slate-600">Latest 100 recorded admin and messaging actions across EcoCollect.</p>
       </header>
       <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
@@ -29,7 +29,7 @@ export default async function AuditTrailPage() {
                 <tr key={log.id} className="hover:bg-slate-50">
                   <td className="whitespace-nowrap px-4 py-3 text-slate-600">{log.createdAt.toISOString().replace("T", " ").slice(0, 19)} UTC</td>
                   <td className="px-4 py-3 text-slate-800">{log.actorEmail}</td>
-                  <td className="whitespace-nowrap px-4 py-3 font-medium text-emerald-800">{log.action}</td>
+                  <td className="whitespace-nowrap px-4 py-3 font-medium text-[var(--accent-primary)]">{log.action}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-slate-600">{log.entityType} #{log.entityId}</td>
                   <td className="px-4 py-3 text-slate-700">{log.summary}</td>
                 </tr>

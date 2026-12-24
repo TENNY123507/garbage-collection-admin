@@ -1,3 +1,23 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bg-canvas: #F4F3EF;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #ECEAE3;
+  --border-default: #D8D5CC;
+  --text-primary: #1C1E1B;
+  --text-secondary: #575B53;
+  --accent-primary: #234236;
+  --accent-hover: #1A3229;
+  --status-ok: #2E5E4E;
+  --status-warn: #8A5A12;
+  --status-danger: #9E3535;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}

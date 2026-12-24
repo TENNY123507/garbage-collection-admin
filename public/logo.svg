@@ -1,7 +1,7 @@
 <svg xmlns="http://w3.org" viewBox="0 0 220 48" fill="none">
-  <rect x="2" y="4" width="40" height="40" rx="10" fill="#15803D"/>
+  <rect x="2" y="4" width="40" height="40" rx="10" fill="#234236"/>
   <path d="M14 25L20 31L31 18" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="34" cy="14" r="4" fill="#F59E0B"/>
-  <text x="52" y="25" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">EcoCollect</text>
-  <text x="52" y="39" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.2" fill="#15803D">WASTE ADMIN</text>
+  <circle cx="34" cy="14" r="4" fill="#B47B2B"/>
+  <text x="52" y="25" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1C1E1B">EcoCollect</text>
+  <text x="52" y="39" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.2" fill="#234236">WASTE ADMIN</text>
 </svg>
